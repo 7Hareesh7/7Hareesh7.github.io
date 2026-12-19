@@ -30,6 +30,20 @@ h2{margin:0 0 20px;font-size:1.5rem}
 ul.clean{list-style:none;padding:0;margin:0}ul.clean li{padding:10px 0;border-bottom:1px solid var(--line)}
 ul.clean small{color:var(--mut);display:block}
 footer{padding:30px 0;color:var(--mut);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* Krishi Cobot details dialog */
+#krishi-card{cursor:pointer}
+dialog#krishi-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
+dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
+.kd-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.kd-head h3{margin:0}
+.kd-close{background:none;border:1px solid rgba(128,128,128,.5);color:inherit;border-radius:8px;width:36px;height:36px;font-size:1.3rem;line-height:1;cursor:pointer}
+.kd-part{border-top:1px solid rgba(128,128,128,.4);margin-top:18px;padding-top:16px}
+.kd-part h4{margin:0 0 6px;font-size:1.1rem}
+.kd-thumb{display:block;max-width:340px;margin:12px 0}
+.kd-thumb img{width:100%;display:block;border-radius:8px;border:1px solid rgba(128,128,128,.4)}
+.kd-tags span{display:inline-block;border:1px solid rgba(128,128,128,.5);border-radius:999px;padding:2px 10px;margin:0 6px 6px 0;font-size:.85rem}
+.kd-links a{margin-right:16px;font-weight:600;color:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -56,11 +70,11 @@ footer{padding:30px 0;color:var(--mut);font-size:.9rem;border-top:1px solid var(
 <h2>Projects</h2>
 <div class="grid">
 <!-- Copy this card for each project. Replace the text with your own. -->
-<article class="card">
+<article class="card" id="krishi-card" role="button" tabindex="0" aria-haspopup="dialog">
 <h3>Krishi Cobot</h3>
-<p>A collaborative robot for agriculture with two ROS 2 nodes: a UR5 arm that moves through preset joint-space waypoints, and a mobile rover that delivers fertilizer to the plants using waypoint navigation with obstacle avoidance.</p>
+<p>A collaborative robot for agriculture with two parts: a UR5 arm that moves through preset waypoints, and a mobile rover that delivers fertilizer to the plants. Click to see each one with its own source code and demo video.</p>
 <div class="tags"><span>ROS 2</span><span>Python</span><span>UR5</span><span>Gazebo</span></div>
-<div class="links"><a href="https://github.com/7Hareesh7/krishi_cobot_src">Source code</a><a href="https://youtu.be/NlEqx58owCg">UR5 demo</a><a href="https://youtu.be/c5jpy7_l52Q">Rover demo</a></div>
+<div class="links"><a href="#krishi-details" id="krishi-open">View details</a></div>
 </article>
 </div>
 </section>
@@ -83,5 +97,42 @@ footer{padding:30px 0;color:var(--mut);font-size:.9rem;border-top:1px solid var(
 </main>
 
 <footer><div class="wrap">&copy; 2026 P Hareesh Kumar &middot; Coimbatore, India</div></footer>
+
+<dialog id="krishi-dialog" aria-labelledby="krishi-title">
+<div class="kd-head"><h3 id="krishi-title">Krishi Cobot</h3><button type="button" class="kd-close" id="krishi-close" aria-label="Close">&times;</button></div>
+<p>A collaborative robot for agriculture, built from two ROS 2 systems that work on the farm. Each has its own source code and demo video.</p>
+
+<section class="kd-part">
+<h4>UR5 Waypoint Manipulation</h4>
+<p>A ROS 2 node that moves a UR5 arm through three joint-space waypoints (P1, P2, P3). It reads joint states and sends velocity-limited joint commands, pausing 1 s at each waypoint.</p>
+<a class="kd-thumb" href="https://youtu.be/NlEqx58owCg" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/NlEqx58owCg/hqdefault.jpg" alt="UR5 waypoint manipulation demo video" loading="lazy"></a>
+<div class="kd-tags"><span>ROS 2</span><span>Python</span><span>UR5</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/krishi_cobot_src/tree/main/ur5_waypoint" target="_blank" rel="noopener">Source code</a><a href="https://youtu.be/NlEqx58owCg" target="_blank" rel="noopener">Demo video</a></div>
+</section>
+
+<section class="kd-part">
+<h4>eBot Fertilizer Delivery Rover</h4>
+<p>A mobile rover that delivers fertilizer to the plants in the greenhouse farm. It follows predefined waypoints (position and orientation) using odometry, and uses an ultrasonic sensor to avoid obstacles.</p>
+<a class="kd-thumb" href="https://youtu.be/c5jpy7_l52Q" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/c5jpy7_l52Q/hqdefault.jpg" alt="eBot fertilizer delivery rover demo video" loading="lazy"></a>
+<div class="kd-tags"><span>ROS 2</span><span>Python</span><span>Gazebo</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/krishi_cobot_src/tree/main/ebot_nav" target="_blank" rel="noopener">Source code</a><a href="https://youtu.be/c5jpy7_l52Q" target="_blank" rel="noopener">Demo video</a></div>
+</section>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('krishi-dialog');
+  var card = document.getElementById('krishi-card');
+  var closeBtn = document.getElementById('krishi-close');
+  if (!dlg || !card || typeof dlg.showModal !== 'function') return;
+  function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
+  card.addEventListener('click', openDialog);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') openDialog(e);
+  });
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>
