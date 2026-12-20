@@ -56,6 +56,15 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
 .ach-links{margin-top:6px}
 .ach-links a{margin-right:16px;font-weight:600;color:inherit;text-decoration:underline}
 @media (max-width:560px){.ach-item{flex-direction:column}.ach-thumb{flex-basis:auto;width:100%;max-width:260px}}
+
+/* Card thumbnails and the rover details dialog */
+.card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 12px;display:block}
+#edge-card{cursor:pointer}
+dialog#edge-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
+dialog#edge-dialog::backdrop{background:rgba(0,0,0,.65)}
+.kd-photo{width:100%;max-width:420px;border-radius:8px;border:1px solid rgba(128,128,128,.4);display:block;margin:12px 0}
+.kd-list{margin:8px 0 0;padding-left:20px}
+.kd-list li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -83,16 +92,18 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="grid">
 <!-- Copy this card for each project. Replace the text with your own. -->
 <article class="card" id="krishi-card" role="button" tabindex="0" aria-haspopup="dialog">
+<img class="card-thumb" src="assets/krishi-cobot-thumb.jpg" alt="Krishi Cobot greenhouse simulation in Gazebo" loading="lazy">
 <h3>Krishi Cobot</h3>
 <p>A collaborative robot for agriculture with two parts: a UR5 arm that moves through preset waypoints, and a mobile rover that delivers fertilizer to the plants. Click to see each one with its own source code and demo video.</p>
 <div class="tags"><span>ROS 2</span><span>Python</span><span>UR5</span><span>Gazebo</span></div>
 <div class="links"><a href="#krishi-details" id="krishi-open">View details</a></div>
 </article>
-<article class="card" id="edge-card">
+<article class="card" id="edge-card" role="button" tabindex="0" aria-haspopup="dialog">
+<img class="card-thumb" src="assets/rover-thumb.jpg" alt="Raspberry Pi Zero 2 W object detection rover" loading="lazy">
 <h3>Edge Object Detection Rover</h3>
-<p>A Raspberry Pi Zero 2 W rover running real-time YOLOv5n object detection, driven through a TB6612FNG motor driver and controlled over SSH. INT8 quantization with TensorFlow Lite cut the model size by 74.6% and sped up inference 2.06x (7.4 FPS). Published in IRJAEM, December 2025.</p>
+<p>A Raspberry Pi Zero 2 W rover running real-time YOLOv5n object detection, driven through a TB6612FNG motor driver and controlled over SSH. Published in IRJAEM, December 2025. Click to see the results, hardware and links.</p>
 <div class="tags"><span>Raspberry Pi</span><span>YOLOv5</span><span>TensorFlow Lite</span><span>Python</span></div>
-<div class="links"><a href="https://github.com/7Hareesh7/rpi-zero2w-object-detection" target="_blank" rel="noopener">Source code</a><a href="https://youtube.com/shorts/qXhylqnw_Mk" target="_blank" rel="noopener">Demo video</a><a href="https://doi.org/10.47392/IRJAEM.2025.0537" target="_blank" rel="noopener">Paper</a></div>
+<div class="links"><a href="#edge-details" id="edge-open">View details</a></div>
 </article>
 </div>
 </section>
@@ -101,7 +112,7 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
 <h2>Achievements &amp; certificates</h2>
 <div class="ach-block">
 <div class="ach-item">
-<a class="ach-thumb" href="assets/IRJAEM-2025-0537-paper.pdf" target="_blank" rel="noopener"><span class="ach-pdf">PDF</span></a>
+<a class="ach-thumb" href="assets/IRJAEM-2025-0537-paper.pdf" target="_blank" rel="noopener"><img src="assets/paper-thumb.jpg" alt="First page of the IRJAEM research paper" loading="lazy"></a>
 <div class="ach-text">
 <strong>Published research paper, IRJAEM (December 2025)</strong>
 <span>Real-Time Object Detection Using Raspberry Pi Zero 2 W: An Optimized Approach. Vol. 3, Issue 12, pp. 3401-3405.</span>
@@ -156,6 +167,49 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
   var dlg = document.getElementById('krishi-dialog');
   var card = document.getElementById('krishi-card');
   var closeBtn = document.getElementById('krishi-close');
+  if (!dlg || !card || typeof dlg.showModal !== 'function') return;
+  function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
+  card.addEventListener('click', openDialog);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') openDialog(e);
+  });
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
+<dialog id="edge-dialog" aria-labelledby="edge-title">
+<div class="kd-head"><h3 id="edge-title">Edge Object Detection Rover</h3><button type="button" class="kd-close" id="edge-close" aria-label="Close">&times;</button></div>
+<p>A Raspberry Pi Zero 2 W rover that runs real-time YOLOv5n object detection on the board itself and is driven remotely over SSH. The model is converted from FP32 to INT8 with post-training quantization and run with the TensorFlow Lite runtime. Published in IRJAEM (December 2025) and presented at Smartworld 2025.</p>
+<a href="https://youtube.com/shorts/qXhylqnw_Mk" target="_blank" rel="noopener"><img class="kd-photo" src="assets/rover-thumb.jpg" alt="The Raspberry Pi Zero 2 W rover" loading="lazy"></a>
+
+<section class="kd-part">
+<h4>Results (from the paper)</h4>
+<ul class="kd-list">
+<li>Model size reduced by 74.6%, from 7.5 MB to 1.9 MB</li>
+<li>2.06x faster inference, up to 7.4 FPS on the Pi Zero 2 W</li>
+<li>Only 0.4% loss in mAP@0.50</li>
+</ul>
+</section>
+
+<section class="kd-part">
+<h4>Hardware and software</h4>
+<ul class="kd-list">
+<li>Raspberry Pi Zero 2 W with a CSI camera module</li>
+<li>TB6612FNG motor driver and two DC motors</li>
+<li>YOLOv5n, TensorFlow Lite runtime, OpenCV and Python</li>
+<li>Remote driving over SSH with a command-line script (motor_control.py)</li>
+</ul>
+<div class="kd-tags"><span>Raspberry Pi</span><span>YOLOv5</span><span>TensorFlow Lite</span><span>Python</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/rpi-zero2w-object-detection" target="_blank" rel="noopener">Source code</a><a href="https://youtube.com/shorts/qXhylqnw_Mk" target="_blank" rel="noopener">Demo video</a><a href="assets/IRJAEM-2025-0537-paper.pdf" target="_blank" rel="noopener">Paper (PDF)</a><a href="https://doi.org/10.47392/IRJAEM.2025.0537" target="_blank" rel="noopener">DOI</a></div>
+</section>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('edge-dialog');
+  var card = document.getElementById('edge-card');
+  var closeBtn = document.getElementById('edge-close');
   if (!dlg || !card || typeof dlg.showModal !== 'function') return;
   function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
   card.addEventListener('click', openDialog);
