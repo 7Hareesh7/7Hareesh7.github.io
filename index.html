@@ -74,9 +74,9 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
 /* Card thumbnails and the rover details dialog */
 .card-thumb.contain{object-fit:contain;background:#000}
 .card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 12px;display:block}
-#edge-card{cursor:pointer}
-dialog#edge-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
-dialog#edge-dialog::backdrop{background:rgba(0,0,0,.65)}
+#edge-card,#line-card{cursor:pointer}
+dialog#edge-dialog,dialog#line-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
+dialog#edge-dialog::backdrop,dialog#line-dialog::backdrop{background:rgba(0,0,0,.65)}
 .kd-photo{width:100%;max-width:420px;border-radius:8px;border:1px solid rgba(128,128,128,.4);display:block;margin:12px 0}
 .kd-list{margin:8px 0 0;padding-left:20px}
 .kd-list li{margin:4px 0}
@@ -120,12 +120,12 @@ dialog#edge-dialog::backdrop{background:rgba(0,0,0,.65)}
 <div class="tags"><span>Raspberry Pi</span><span>YOLOv5</span><span>TensorFlow Lite</span><span>Python</span></div>
 <div class="links"><a href="#edge-details" id="edge-open">View details</a></div>
 </article>
-<article class="card" id="line-card">
-<a href="https://youtube.com/shorts/wMTaqxnQzec" target="_blank" rel="noopener"><img class="card-thumb contain" src="https://img.youtube.com/vi/wMTaqxnQzec/hqdefault.jpg" alt="Line follower robot demo video" loading="lazy"></a>
+<article class="card" id="line-card" role="button" tabindex="0" aria-haspopup="dialog">
+<img class="card-thumb contain" src="https://img.youtube.com/vi/wMTaqxnQzec/hqdefault.jpg" alt="Line follower robot demo video" loading="lazy">
 <h3>Line Follower Robot</h3>
-<p>An autonomous line-following robot built solo for the Expelliarmus 2024-2025 national-level event at Kongu Engineering College. It uses an Arduino Nano, a TB6612FNG motor driver and a 4-channel digital IR sensor array, with PID control written in C.</p>
-<div class="tags"><span>Arduino Nano</span><span>C</span><span>PID control</span><span>IR sensors</span></div>
-<div class="links"><a href="https://youtube.com/shorts/wMTaqxnQzec" target="_blank" rel="noopener">Demo video</a><a href="assets/kongu-line-follower-certificate.jpg" target="_blank" rel="noopener">Certificate</a></div>
+<p>An autonomous line-following robot built solo for the Expelliarmus 2024-2025 national-level event at Kongu Engineering College. It uses an Arduino Nano, a TB6612FNG motor driver and a digital IR sensor array, with PID control. Click to see how it works, the wiring and the links.</p>
+<div class="tags"><span>Arduino Nano</span><span>C++</span><span>PID control</span><span>IR sensors</span></div>
+<div class="links"><a href="#line-details" id="line-open">View details</a></div>
 </article>
 </div>
 </section>
@@ -240,6 +240,51 @@ dialog#edge-dialog::backdrop{background:rgba(0,0,0,.65)}
   var dlg = document.getElementById('edge-dialog');
   var card = document.getElementById('edge-card');
   var closeBtn = document.getElementById('edge-close');
+  if (!dlg || !card || typeof dlg.showModal !== 'function') return;
+  function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
+  card.addEventListener('click', openDialog);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') openDialog(e);
+  });
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
+<dialog id="line-dialog" aria-labelledby="line-title">
+<div class="kd-head"><h3 id="line-title">Line Follower Robot</h3><button type="button" class="kd-close" id="line-close" aria-label="Close">&times;</button></div>
+<p>An autonomous line-following robot that follows a black line on a light surface using a PID controller. Built solo for the Expelliarmus 2024-2025 national-level technical event organised by the Robotics Club of Kongu Engineering College, 11 March 2025.</p>
+<a class="kd-thumb" href="https://youtube.com/shorts/wMTaqxnQzec" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/wMTaqxnQzec/hqdefault.jpg" alt="Line follower robot demo video" loading="lazy"></a>
+
+<section class="kd-part">
+<h4>How it works</h4>
+<ul class="kd-list">
+<li>Five digital IR sensors (1 to 5, left to right) read the line; each sensor is given a position weight from -2 to +2</li>
+<li>The line position is the average weight of the sensors on black, and a PID controller turns it into a steering correction</li>
+<li>The correction speeds up one motor and slows the other, so the robot steers back to the centre of the line</li>
+<li>No black line detected: the motors stop. All sensors on black: the motors stop</li>
+</ul>
+</section>
+
+<section class="kd-part">
+<h4>Hardware and software</h4>
+<ul class="kd-list">
+<li>Arduino Nano, programmed in Arduino C++</li>
+<li>TB6612FNG dual motor driver and two DC motors</li>
+<li>Digital IR sensor array and a motor battery</li>
+<li>PID gains (Kp, Ki, Kd) and base speed set at the top of the program</li>
+</ul>
+<p>The source code is a re-created version, because the original competition program was lost.</p>
+<div class="kd-tags"><span>Arduino Nano</span><span>TB6612FNG</span><span>PID control</span><span>IR sensors</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/line-follower-robot" target="_blank" rel="noopener">Source code (re-created)</a><a href="https://youtube.com/shorts/wMTaqxnQzec" target="_blank" rel="noopener">Demo video</a><a href="assets/kongu-line-follower-certificate.jpg" target="_blank" rel="noopener">Certificate</a></div>
+</section>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('line-dialog');
+  var card = document.getElementById('line-card');
+  var closeBtn = document.getElementById('line-close');
   if (!dlg || !card || typeof dlg.showModal !== 'function') return;
   function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
   card.addEventListener('click', openDialog);
