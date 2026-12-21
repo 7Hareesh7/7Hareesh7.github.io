@@ -74,9 +74,9 @@ dialog#krishi-dialog::backdrop{background:rgba(0,0,0,.65)}
 /* Card thumbnails and the rover details dialog */
 .card-thumb.contain{object-fit:contain;background:#000}
 .card-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 12px;display:block}
-#edge-card,#line-card{cursor:pointer}
-dialog#edge-dialog,dialog#line-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
-dialog#edge-dialog::backdrop,dialog#line-dialog::backdrop{background:rgba(0,0,0,.65)}
+#edge-card,#line-card,#robocon-card{cursor:pointer}
+dialog#edge-dialog,dialog#line-dialog,dialog#robocon-dialog{max-width:780px;width:calc(100% - 32px);max-height:90vh;overflow:auto;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:24px;background:Canvas;color:CanvasText}
+dialog#edge-dialog::backdrop,dialog#line-dialog::backdrop,dialog#robocon-dialog::backdrop{background:rgba(0,0,0,.65)}
 .kd-photo{width:100%;max-width:420px;border-radius:8px;border:1px solid rgba(128,128,128,.4);display:block;margin:12px 0}
 .kd-code{margin:12px 0}.kd-code summary{cursor:pointer;font-weight:600}.kd-code pre{max-height:360px;overflow:auto;font-size:.78rem;line-height:1.45;padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:8px;margin:8px 0 0;white-space:pre}
 .kd-list{margin:8px 0 0;padding-left:20px}
@@ -107,6 +107,13 @@ dialog#edge-dialog::backdrop,dialog#line-dialog::backdrop{background:rgba(0,0,0,
 <h2>Projects</h2>
 <div class="grid">
 <!-- Copy this card for each project. Replace the text with your own. -->
+<article class="card" id="robocon-card" role="button" tabindex="0" aria-haspopup="dialog">
+<img class="card-thumb" src="https://img.youtube.com/vi/K_ZkMKiKNI4/hqdefault.jpg" alt="Robocon R2 visual SLAM demo video" loading="lazy">
+<h3>Robocon</h3>
+<p>My work on the two Robocon robots. On R2, a tracked manipulator simulated in Gazebo, I built the visual SLAM with RTAB-Map, the waypoint navigation in the weapon assembly arena and the master launch. On R1, keyboard control of the weapon assembly. Click to see each role.</p>
+<div class="tags"><span>ROS 2</span><span>RTAB-Map</span><span>Gazebo</span><span>Python</span></div>
+<div class="links"><a href="#robocon-details" id="robocon-open">View details</a></div>
+</article>
 <article class="card" id="line-card" role="button" tabindex="0" aria-haspopup="dialog">
 <img class="card-thumb contain" src="https://img.youtube.com/vi/wMTaqxnQzec/hqdefault.jpg" alt="Line follower robot demo video" loading="lazy">
 <h3>Line Follower Robot</h3>
@@ -460,6 +467,46 @@ void loop() {
   var dlg = document.getElementById('line-dialog');
   var card = document.getElementById('line-card');
   var closeBtn = document.getElementById('line-close');
+  if (!dlg || !card || typeof dlg.showModal !== 'function') return;
+  function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
+  card.addEventListener('click', openDialog);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') openDialog(e);
+  });
+  closeBtn.addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+
+<dialog id="robocon-dialog" aria-labelledby="robocon-title">
+<div class="kd-head"><h3 id="robocon-title">Robocon</h3><button type="button" class="kd-close" id="robocon-close" aria-label="Close">&times;</button></div>
+<p>I worked on both Robocon robots, R1 and R2, with a separate role on each.</p>
+
+<section class="kd-part">
+<h4>R1: Weapon Assembly Control</h4>
+<p>Controlling the weapon assembly of the R1 robot from the laptop with keyboard commands, using ROS 2. The source code and demo video are being added.</p>
+<div class="kd-tags"><span>ROS 2</span><span>Python</span><span>Keyboard control</span></div>
+</section>
+
+<section class="kd-part">
+<h4>R2: Visual SLAM and Waypoint Navigation</h4>
+<p>R2 is a tracked manipulator robot, simulated in Gazebo. My part covers three things, all running together in the weapon assembly arena: the master launch, visual SLAM, and waypoint navigation.</p>
+<a class="kd-thumb" href="https://youtu.be/K_ZkMKiKNI4" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/K_ZkMKiKNI4/hqdefault.jpg" alt="Robocon R2 visual SLAM demo video" loading="lazy"></a>
+<ul class="kd-list">
+<li><strong>Master launch:</strong> one launch file starts the Gazebo world, the ROS-Gazebo bridge (set in a bridge config file) and the GUI control panel for the arm and flipper</li>
+<li><strong>Visual SLAM:</strong> RTAB-Map with RGB-D visual odometry from the robot's camera builds a 3D map and publishes the odom to base_link transform, with static transforms for the camera and odom frames</li>
+<li><strong>Waypoint navigation:</strong> a ROS 2 node reads odometry, rotates the robot toward each goal, drives forward, and stops within a distance tolerance. It sends velocity commands on /r2/cmd_vel and goes from the Home waypoint to the Rack waypoint</li>
+</ul>
+<div class="kd-tags"><span>ROS 2 Humble</span><span>RTAB-Map</span><span>Gazebo</span><span>ros_gz_bridge</span><span>Python</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/robocon_src/tree/main/r2" target="_blank" rel="noopener">Source code</a><a href="https://youtu.be/K_ZkMKiKNI4" target="_blank" rel="noopener">Demo video</a></div>
+</section>
+</dialog>
+
+<script>
+(function () {
+  var dlg = document.getElementById('robocon-dialog');
+  var card = document.getElementById('robocon-card');
+  var closeBtn = document.getElementById('robocon-close');
   if (!dlg || !card || typeof dlg.showModal !== 'function') return;
   function openDialog(e) { if (e) e.preventDefault(); dlg.showModal(); }
   card.addEventListener('click', openDialog);
