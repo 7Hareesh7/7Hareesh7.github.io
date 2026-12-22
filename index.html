@@ -131,7 +131,7 @@ dialog#edge-dialog::backdrop,dialog#line-dialog::backdrop,dialog#robocon-dialog:
 <article class="card" id="robocon-card" role="button" tabindex="0" aria-haspopup="dialog">
 <img class="card-thumb" src="https://img.youtube.com/vi/K_ZkMKiKNI4/hqdefault.jpg" alt="Robocon R2 visual SLAM demo video" loading="lazy">
 <h3>Robocon</h3>
-<p>My work on the two Robocon robots. On R2, a tracked manipulator simulated in Gazebo, I built the visual SLAM with RTAB-Map, the waypoint navigation in the weapon assembly arena and the master launch. On R1, keyboard control of the weapon assembly. Click to see each role.</p>
+<p>My work on the two Robocon robots. On R2, a tracked manipulator simulated in Gazebo, I built the visual SLAM with RTAB-Map, the waypoint navigation in the weapon assembly arena and the master launch. On R1, keyboard base control and a GUI panel for the lift and arm used in the weapon assembly. Click to see each role.</p>
 <div class="tags"><span>ROS 2</span><span>RTAB-Map</span><span>Gazebo</span><span>Python</span></div>
 <div class="links"><a href="#robocon-details" id="robocon-open">View details</a></div>
 </article>
@@ -484,8 +484,15 @@ void loop() {
 
 <section class="kd-part">
 <h4>R1: Weapon Assembly Control</h4>
-<p>Controlling the weapon assembly of the R1 robot from the laptop with keyboard commands, using ROS 2. The source code and demo video are being added.</p>
-<div class="kd-tags"><span>ROS 2</span><span>Python</span><span>Keyboard control</span></div>
+<p>R1 is a mobile manipulator simulated in Gazebo: a base that can drive and strafe, a scissor lift and a UR3 arm. I built the controls used to carry out the weapon assembly from the laptop: keyboard commands for the base and a GUI panel for the lift and arm.</p>
+<a class="kd-thumb" href="https://youtu.be/Gi78v4X0cZA" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/Gi78v4X0cZA/hqdefault.jpg" alt="Robocon R1 control demo video" loading="lazy"></a>
+<ul class="kd-list">
+<li><strong>Master launch:</strong> one launch file starts the Gazebo world, the ROS-Gazebo bridge, a keyboard terminal for the base and the arm control panel</li>
+<li><strong>Base keyboard control:</strong> W/S forward and back, A/D turn, Q/E strafe sideways and Space to stop, sent as velocity commands on /r1/cmd_vel</li>
+<li><strong>Arm control panel:</strong> a Tkinter GUI with sliders for the scissor lift (0 to 0.5 m) and the shoulder pan, shoulder lift, elbow and wrist joints, with reset buttons, sending a command topic for each joint</li>
+</ul>
+<div class="kd-tags"><span>ROS 2 Humble</span><span>Gazebo</span><span>Python</span><span>Tkinter</span><span>Keyboard control</span></div>
+<div class="kd-links"><a href="https://github.com/7Hareesh7/robocon_src/tree/main/r1" target="_blank" rel="noopener">Source code</a><a href="https://youtu.be/Gi78v4X0cZA" target="_blank" rel="noopener">Demo video</a></div>
 </section>
 
 <section class="kd-part">
